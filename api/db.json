@@ -7,25 +7,20 @@
       "cidade": "Japeri",
       "estado": "Rio de Janeiro",
       "pais": "Brasil",
-      "id": "fd04"
+      "id": "fd04",
+      "dataPesquisa": "2025-11-15",
+      "horaPesquisa": "14:32:10"
     },
     {
-      "id": "9d9f",
+      "id": "8401",
       "cep": "26420380",
       "logradouro": "Rua Apucarana",
       "bairro": "Parque Mucaja",
       "localidade": "Japeri",
       "estado": "Rio de Janeiro",
-      "pais": "Brasil"
-    },
-    {
-      "id": "f920",
-      "cep": "28623090",
-      "logradouro": "Rua Pará",
-      "bairro": "Bela Vista",
-      "localidade": "Nova Friburgo",
-      "estado": "Rio de Janeiro",
-      "pais": "Brasil"
+      "pais": "Brasil",
+      "dataPesquisa": "2025-11-15",
+      "horaPesquisa": "15:14:25"
     }
   ]
 }

@@ -1,3 +1,5 @@
+import { Data } from "@angular/router";
+
 export class Enderecos {
     id!: number;
      cep!: string;
@@ -5,7 +7,9 @@ export class Enderecos {
     bairro!: string;
     localidade!: string;
     estado!: string;
-    pais: string = "Brasil"
+    pais: string = "Brasil";
+    dataPesquisa?: string;
+    horaPesquisa?: string;
    
 
 }

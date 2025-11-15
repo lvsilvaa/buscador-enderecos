@@ -4,6 +4,7 @@ import { CepAPI } from '../service/cep-api';
 import { Enderecos } from '../home/end';
 import { EnderecoService } from '../service/enderecos';
 import { Validator } from '@angular/forms';
+import { data } from 'autoprefixer';
 
 
 @Component({
@@ -31,12 +32,14 @@ export class HomeComponent implements OnInit {
       bairro: ['',Validators.required],
       localidade: ['',Validators.required],
       estado: ['',Validators.required],
-      pais: ['',Validators.required]
+      pais: ['',Validators.required],
+     
     });
   }
 
   buscarCep() {
     const cep = this.form.get('cep')?.value;
+    
 
     if (!cep){
       console.log("CEP vazio");
@@ -51,7 +54,8 @@ export class HomeComponent implements OnInit {
         bairro: end.bairro,
         localidade: end.localidade,
         estado: end.estado,
-        pais: "Brasil"
+        pais: "Brasil",
+        
       });
     });
   }
@@ -74,7 +78,17 @@ salvar() {
     }
 
     // Se não existir → salva
-    const endereco: Enderecos = this.form.value;
+    const agora = new Date();
+    const data = agora.toISOString().substring(0, 10);   // yyyy-mm-dd
+    const hora = agora.toTimeString().substring(0, 8);   // HH:mm:ss
+
+    // monta objeto final para salvar
+    const endereco: Enderecos = {
+      ...this.form.value,
+      dataPesquisa: data,
+      horaPesquisa: hora
+    };
+
 
     this.endereco.save(endereco).subscribe({
       next: () => {
