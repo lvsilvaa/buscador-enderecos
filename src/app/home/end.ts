@@ -3,8 +3,9 @@ export class Enderecos {
      cep!: string;
     logradouro!: string;
     bairro!: string;
-    cidade!: string;
+    localidade!: string;
     estado!: string;
+    pais: string = "Brasil"
    
 
 }

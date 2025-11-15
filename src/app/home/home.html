@@ -1,76 +1,73 @@
 <!DOCTYPE html lang="pt-BR">
-
+<form  [formGroup]="form"class="p-6 max-w-lg mx-auto bg-white shadow-lg rouded-lg mt-6 gap-2">
 <div class="mx-auto px-4">
-     <div class="p-6 max-w-lg mx-auto bg-white shadow-lg rouded-lg mt-6 gap-2">
+     <div class="p-6 py-3 max-w-lg mx-auto bg-white shadow-lg rouded-lg mt-6 gap-2">
         <label for="cep" class="block text-gray-600 font-medium mb-2">CEP: </label>
-        <input type="text"
-                id="cep" 
-                name="cep" 
-                formControlName="cep"
-                placeholder="00000-000"
-                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring focus:border-blue-500" required/>
-                <span class="text-red-500 text-sm"> Campo obrigatorio *</span>
+       <input 
+            type="text" 
+            id="cep"
+            formControlName="cep"   
+            placeholder="00000-000"
+            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring focus:border-blue-500"
+         />
+          @if(form.get('cep')?.invalid && form.get('cep')?.touched){
+                     <div class="text-red-500 text-sm">
+                         CEP é obrigatório *
+                     </div>
+                  }
+         
 
-                <button type="submit" class=" w-full bg-[#343351] text-white px-4 py-2 rounded-lg hover:bg-[#4c4c7d] mt-4">
+                <button type="submit" (click)="buscarCep()" class=" w-full bg-[#343351] text-white px-4 py-2 rounded-lg hover:bg-[#4c4c7d] mt-4">
                     Buscar
                 </button>
     
      </div>
-  <form class="p-6 max-w-lg mx-auto bg-white shadow-lg rouded-lg mt-6 gap-2">
+  
          <div class="mb-4">
             <div class="flex flex-row gap-4 w-full">
-            <label for="logradouro" class="text-[#343351] font-bold mb-2">Logradouro: </label>
-            <span type="text"
-                     id="logradouro" 
-                    name="logradouro" 
-                    formControlName="logradouro"
-                    class="w-full px-2  font-medium text-[#343351]"> Estrada dos Alhos</span>
-                 </div>   
+               <label for="logradouro" class="text-[#343351] font-bold mb-2">Logradouro: </label>
+               <input formControlName="logradouro"
+                     class="w-full px-2  font-medium text-[#343351]"> 
+                     
+               
+          </div>   
         </div>
          <div class="mb-4">
-            <div class="flex flex-row gap-4 w-full">
-            <label for="bairro" class="text-[#343351] font-bold mb-2">Bairro: </label>
-            <span type="text"
-                     id="bairro" 
-                    name="bairro" 
-                    formControlName="bairro"
-                    class="w-full px-2  font-medium text-[#343351]">Mucaja </span>
-                 </div>   
-                 </div>   
+            <div  class="flex flex-row gap-4 w-full">
+               <label for="bairro" class="text-[#343351] font-bold mb-2">Bairro: </label>
+              <input formControlName="bairro"
+                     class="w-full px-2  font-medium text-[#343351]"> 
+               </div>   
+               
+          </div>   
          <div class="mb-4">
-            <div class="flex flex-row gap-4 w-full">
-            <label for="cidade" class="text-[#343351] font-bold mb-2">cidade: </label>
-            <span type="text"
-                     id="cidade" 
-                    name="cidade" 
-                    formControlName="cidade"
-                    class="w-full px-2  font-medium text-[#343351]">Japeri </span>
+            <div  class="flex flex-row gap-4 w-full">
+            <label for="localidade" class="text-[#343351] font-bold mb-2">cidade: </label>
+            <input formControlName="localidade"
+                     class="w-full px-2  font-medium text-[#343351]"> 
                  </div>   
+                 
                  </div>   
-         <div class="mb-4">
-            <div class="flex flex-row gap-4 w-full">
-            <label for="logadouro" class="text-[#343351] font-bold mb-2">Estado: </label>
-            <span type="text"
-                     id="uf" 
-                    name="uf" 
-                    formControlName="uf"
-                    class="w-full px-2  font-medium text-[#343351]"> Rio de Janeiro</span>
-                 </div>   
-        </div>
         <div class="mb-4">
-            <div class="flex flex-row gap-4 w-full">
-            <label for="pais" class="text-[#343351] font-bold mb-2">Pais: </label>
-            <span type="text"
-                     id="pais" 
-                    name="pais" 
-                    formControlName="pais"
-                    class="w-full px-2  font-medium text-[#343351]"> Brasil</span>
+            <div  class="flex flex-row gap-4 w-full">
+            <label for="estado" class="text-[#343351] font-bold mb-2">estado: </label>
+            <input formControlName="estado"
+                     class="w-full px-2  font-medium text-[#343351]"> 
                  </div>   
-        </div>
+               
+                 </div>   
+        <div class="mb-4">
+            <div  class="flex flex-row gap-4 w-full">
+            <label for="pais" class="text-[#343351] font-bold mb-2">País: </label>
+            <input formControlName="pais"
+                     class="w-full px-2  font-medium text-[#343351]">                
+                 </div>   
+                
+                 </div>   
         <div class="flex justify-end mb-2">
-        <button type="button" class=" bg-[#343351] text-white px-4 py-2 rounded-lg hover:bg-[#4c4c7d] mt-4">
-            Salvar Endereço
+        <button type="submit" (click)="salvar()" class=" bg-[#343351] text-white px-4 py-2 rounded-lg hover:bg-[#4c4c7d] mt-4">
+            enviar
         </button>
         </div>
+        </div>
         </form>
-</div>

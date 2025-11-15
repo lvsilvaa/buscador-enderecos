@@ -1,0 +1,31 @@
+{
+  "enderecos": [
+    {
+      "cep": "26420360",
+      "logadouro": "Estrada dos alhos, n 06",
+      "bairro": "Mucaja",
+      "cidade": "Japeri",
+      "estado": "Rio de Janeiro",
+      "pais": "Brasil",
+      "id": "fd04"
+    },
+    {
+      "id": "9d9f",
+      "cep": "26420380",
+      "logradouro": "Rua Apucarana",
+      "bairro": "Parque Mucaja",
+      "localidade": "Japeri",
+      "estado": "Rio de Janeiro",
+      "pais": "Brasil"
+    },
+    {
+      "id": "f920",
+      "cep": "28623090",
+      "logradouro": "Rua Pará",
+      "bairro": "Bela Vista",
+      "localidade": "Nova Friburgo",
+      "estado": "Rio de Janeiro",
+      "pais": "Brasil"
+    }
+  ]
+}
