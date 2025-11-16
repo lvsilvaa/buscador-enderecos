@@ -22,8 +22,8 @@
                 </button>
     
      </div>
-  
-         <div class="mb-4">
+     
+         <div class="mb-4" *ngIf(buscarCep())>
             <div class="flex flex-row gap-4 w-full">
                <label for="logradouro" class="text-[#343351] font-bold mb-2">Logradouro: </label>
                <input formControlName="logradouro"
@@ -68,6 +68,9 @@
         <button type="submit" (click)="salvar()" class=" bg-[#343351] text-white px-4 py-2 rounded-lg hover:bg-[#4c4c7d] mt-4">
             enviar
         </button>
+      
         </div>
+     
         </div>
+      
         </form>

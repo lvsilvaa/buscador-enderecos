@@ -21,6 +21,17 @@
       "pais": "Brasil",
       "dataPesquisa": "2025-11-15",
       "horaPesquisa": "15:14:25"
+    },
+    {
+      "id": "56d2",
+      "cep": "26282011",
+      "logradouro": "Rua Professor Heleno Cláudio Fragoso",
+      "bairro": "Jardim Iguaçu",
+      "localidade": "Nova Iguaçu",
+      "estado": "Rio de Janeiro",
+      "pais": "Brasil",
+      "dataPesquisa": "2025-11-16",
+      "horaPesquisa": "14:19:49"
     }
   ]
 }
