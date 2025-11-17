@@ -1,76 +1,80 @@
 <!DOCTYPE html lang="pt-BR">
-<form  [formGroup]="form"class="p-6 max-w-lg mx-auto bg-white shadow-lg rouded-lg mt-6 gap-2">
-<div class="mx-auto px-4">
-     <div class="p-6 py-3 max-w-lg mx-auto bg-white shadow-lg rouded-lg mt-6 gap-2">
-        <label for="cep" class="block text-gray-600 font-medium mb-2">CEP: </label>
-       <input 
-            type="text" 
-            id="cep"
-            formControlName="cep"   
-            placeholder="00000-000"
-            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring focus:border-blue-500"
-         />
-          @if(form.get('cep')?.invalid && form.get('cep')?.touched){
-                     <div class="text-red-500 text-sm">
-                         CEP é obrigatório *
-                     </div>
-                  }
-         
+<form  [formGroup]="form"  (ngSubmit)="salvar()" class="p-6 max-w-lg mx-auto bg-white shadow-lg rouded-lg mt-6 gap-2" >
+    <div class="mx-auto px-4">
+        <div class="p-6 py-3 max-w-lg mx-auto bg-white shadow-lg rouded-lg mt-6 gap-2">
+            <label for="cep" class="block text-gray-600 font-medium mb-2">CEP: </label>
+            <input 
+                type="text" 
+                id="cep"
+                formControlName="cep"   
+                placeholder="00000-000"
+                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring focus:border-blue-500"
+            />
+            @if(showSnack)
+                {
+                    <div class="text-red-500 text-sm mt-2">
+                        {{ messageSnack }}
+                    </div>
+                }
 
-                <button type="submit" (click)="buscarCep()" class=" w-full bg-[#343351] text-white px-4 py-2 rounded-lg hover:bg-[#4c4c7d] mt-4">
-                    Buscar
-                </button>
-    
-     </div>
-     
-         <div class="mb-4" *ngIf(buscarCep())>
-            <div class="flex flex-row gap-4 w-full">
-               <label for="logradouro" class="text-[#343351] font-bold mb-2">Logradouro: </label>
-               <input formControlName="logradouro"
-                     class="w-full px-2  font-medium text-[#343351]"> 
-                     
-               
-          </div>   
-        </div>
-         <div class="mb-4">
-            <div  class="flex flex-row gap-4 w-full">
-               <label for="bairro" class="text-[#343351] font-bold mb-2">Bairro: </label>
-              <input formControlName="bairro"
-                     class="w-full px-2  font-medium text-[#343351]"> 
-               </div>   
-               
-          </div>   
-         <div class="mb-4">
-            <div  class="flex flex-row gap-4 w-full">
-            <label for="localidade" class="text-[#343351] font-bold mb-2">cidade: </label>
-            <input formControlName="localidade"
-                     class="w-full px-2  font-medium text-[#343351]"> 
-                 </div>   
-                 
-                 </div>   
-        <div class="mb-4">
-            <div  class="flex flex-row gap-4 w-full">
-            <label for="estado" class="text-[#343351] font-bold mb-2">estado: </label>
-            <input formControlName="estado"
-                     class="w-full px-2  font-medium text-[#343351]"> 
-                 </div>   
-               
-                 </div>   
-        <div class="mb-4">
-            <div  class="flex flex-row gap-4 w-full">
-            <label for="pais" class="text-[#343351] font-bold mb-2">País: </label>
-            <input formControlName="pais"
-                     class="w-full px-2  font-medium text-[#343351]">                
-                 </div>   
                 
-                 </div>   
-        <div class="flex justify-end mb-2">
-        <button type="submit" (click)="salvar()" class=" bg-[#343351] text-white px-4 py-2 rounded-lg hover:bg-[#4c4c7d] mt-4">
-            enviar
-        </button>
-      
-        </div>
-     
-        </div>
-      
-        </form>
+
+            <button type="button" (click)="buscarCep()" class=" w-full bg-[#343351] text-white px-4 py-2 rounded-lg hover:bg-[#4c4c7d] mt-4">
+                Buscar
+            </button>
+            
+        </div >
+        @if(mostrarCampos)
+          {
+            <div class="p-6 py-3 max-w-lg mx-auto bg-white shadow-lg shadow-[#343351] rouded-lg mt-6 gap-2">   
+            
+                <div class="mb-4"  >
+                    <div class="flex flex-row gap-4 w-full">
+                        <label for="logradouro" class="text-[#343351] font-bold mb-2">Ende: </label>
+                        <input formControlName="logradouro"
+                                class="w-full px-2  font-medium text-[#343351]"> 
+                    </div>   
+                </div>
+                <div class="mb-4" >
+                    <div  class="flex flex-row gap-4 w-full">
+                        <label for="bairro" class="text-[#343351] font-bold mb-2">Bairro: </label>
+                        <input formControlName="bairro"
+                                class="w-full px-2  font-medium text-[#343351]"> 
+                    </div>   
+                        
+                </div>   
+                <div class="mb-4" >
+                    <div  class="flex flex-row gap-4 w-full">
+                        <label for="localidade" class="text-[#343351] font-bold mb-2">cidade: </label>
+                        <input formControlName="localidade"
+                                class="w-full px-2  font-medium text-[#343351]"> 
+                    </div>   
+                            
+                </div>   
+                <div class="mb-4" >
+                    <div  class="flex flex-row gap-4 w-full">
+                        <label for="estado" class="text-[#343351] font-bold mb-2">estado: </label>
+                        <input formControlName="estado"
+                                class="w-full px-2  font-medium text-[#343351]"> 
+                    </div>   
+                        
+                </div>   
+                <div class="mb-4" >
+                    <div  class="flex flex-row gap-4 w-full">
+                        <label for="pais" class="text-[#343351] font-bold mb-2">País: </label>
+                        <input formControlName="pais"
+                            class="w-full px-2  font-medium text-[#343351]">                
+                    </div>   
+                            
+                </div>   
+                <div class="flex justify-end mb-2" >
+                    <button type="submit" class=" bg-[#343351] text-white px-4 py-2 rounded-lg hover:bg-[#4c4c7d] mt-4">
+                        enviar
+                    </button>
+                
+                </div>
+            
+        </div> 
+    }
+    </div>   
+</form>

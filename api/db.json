@@ -1,17 +1,6 @@
 {
   "enderecos": [
     {
-      "cep": "26420360",
-      "logadouro": "Estrada dos alhos, n 06",
-      "bairro": "Mucaja",
-      "cidade": "Japeri",
-      "estado": "Rio de Janeiro",
-      "pais": "Brasil",
-      "id": "fd04",
-      "dataPesquisa": "2025-11-15",
-      "horaPesquisa": "14:32:10"
-    },
-    {
       "id": "8401",
       "cep": "26420380",
       "logradouro": "Rua Apucarana",
@@ -32,6 +21,39 @@
       "pais": "Brasil",
       "dataPesquisa": "2025-11-16",
       "horaPesquisa": "14:19:49"
+    },
+    {
+      "id": "fce6",
+      "cep": "26420360",
+      "logradouro": "Estrada dos Alhos, QD n6",
+      "bairro": "Cidade Jardim Marajoara",
+      "localidade": "Japeri",
+      "estado": "Rio de Janeiro",
+      "pais": "Brasil",
+      "dataPesquisa": "2025-11-17",
+      "horaPesquisa": "22:27:23"
+    },
+    {
+      "id": "0e6c",
+      "cep": "26420320",
+      "logradouro": "Rua Caruso",
+      "bairro": "Engenheiro Pedreira",
+      "localidade": "Japeri",
+      "estado": "Rio de Janeiro",
+      "pais": "Brasil",
+      "dataPesquisa": "2025-11-17",
+      "horaPesquisa": "23:28:26"
+    },
+    {
+      "id": "6d98",
+      "cep": "28623100",
+      "logradouro": "Rua Bernardo Pacheco",
+      "bairro": "Bela Vista",
+      "localidade": "Nova Friburgo",
+      "estado": "Rio de Janeiro",
+      "pais": "Brasil",
+      "dataPesquisa": "2025-11-17",
+      "horaPesquisa": "23:29:08"
     }
   ]
 }

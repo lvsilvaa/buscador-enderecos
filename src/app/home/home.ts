@@ -3,27 +3,26 @@ import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } 
 import { CepAPI } from '../service/cep-api';
 import { Enderecos } from '../home/end';
 import { EnderecoService } from '../service/enderecos';
-import { Validator } from '@angular/forms';
-import { data } from 'autoprefixer';
 
-
-@Component({
-  selector: 'app-home',
-  standalone: true,
-  imports: [FormsModule, ReactiveFormsModule,],  
-  templateUrl: './home.html',
-  styleUrls: ['./home.scss']
-})
+@Component(
+  {
+    selector: 'app-home',
+    standalone: true,
+    imports: [FormsModule, ReactiveFormsModule,],  
+    templateUrl: './home.html',
+    styleUrls: ['./home.scss']
+  })
 export class HomeComponent implements OnInit {
 
   form!: FormGroup;
   cep!: string;
+  mostrarCampos: boolean = false
 
   constructor(
     private fb: FormBuilder,
     private cepAPI: CepAPI,
     private endereco: EnderecoService
-  ) {}
+  ){}
 
   ngOnInit(): void {
     this.form = this.fb.group({
@@ -36,34 +35,65 @@ export class HomeComponent implements OnInit {
      
     });
   }
+  showSnack = false;
+  messageSnack = '';
 
-  buscarCep() {
-    const cep = this.form.get('cep')?.value;
-    
+showSnackbar(msg: string) {
+  this.messageSnack = msg;
+  this.showSnack = true;
 
-    if (!cep){
-      console.log("CEP vazio");
-      return;
-    }
+  setTimeout(() => {
+    this.showSnack = false;
+  }, 5000);
+}
 
-    console.log("Fiz a requisição", this.form);
+  mensagemErroCep = '';
 
-    this.cepAPI.listarCep(cep).subscribe((end: Enderecos) => {
+buscarCep() {
+  const cep = this.form.get('cep')?.value;
+
+  if (!cep) {
+    this.showSnackbar("Digite um CEP válido")
+    return;
+  }
+
+  this.showSnackbar ("");
+  this.mostrarCampos = false; // garante que campos fiquem ocultos até validar
+
+  this.cepAPI.listarCep(cep).subscribe({
+    next: (end: Enderecos) => {
+
+      // Se a API retornar vazio ou inválido → CEP não encontrado
+      if (!end || !end.cep) {
+        this.showSnackbar("CEP não encontrado.");
+        this.mostrarCampos = false;
+        return;
+      }
+
+      // sucesso → libera os campos e preenche
+      this.mostrarCampos = true;
+
       this.form.patchValue({
         logradouro: end.logradouro,
         bairro: end.bairro,
         localidade: end.localidade,
         estado: end.estado,
         pais: "Brasil",
-        
       });
-    });
-  }
+    },
+
+    error: () => {
+      this.showSnackbar("Erro ao consultar CEP. Verifique e tente novamente.");
+      this.mostrarCampos = false;
+    }
+  });
+}
+
 
 salvar() {
 
   if (this.form.invalid) {
-    alert("Preencha todos os campos antes de salvar.");
+    this.showSnackbar("Preencha todos os campos antes de salvar.");
     this.form.markAllAsTouched();
     return;
   }
@@ -73,7 +103,7 @@ salvar() {
   this.endereco.buscarPorCep(cep).subscribe((enderecosExistentes) => {
     
     if (enderecosExistentes.length > 0) {
-      alert("Este CEP já está cadastrado! Não é possível salvar novamente.");
+      this.showSnackbar("Este CEP já está cadastrado! Não é possível salvar novamente.");
       return;
     }
 
@@ -96,7 +126,7 @@ salvar() {
         this.form.reset();
       },
       error: () => {
-        alert("Erro ao salvar o endereço.");
+        this.showSnackbar("Erro ao salvar o endereço.");
       }
     });
   });

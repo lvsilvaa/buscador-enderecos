@@ -13,10 +13,9 @@ export class EnderecoService {
   constructor(private http: HttpClient) { }
 
   buscarPorCep(cep: string): Observable<Enderecos[]> {
-  return this.http.get<Enderecos[]>(`${this.apiURL}?cep=${cep}`);
+  return this.http.get<Enderecos[]>(`${this.apiURL}?cep=${cep}`)
 }
   save(endereco: Enderecos): Observable<Enderecos> {
     return this.http.post<Enderecos>(this.apiURL, endereco);
   }
 }
-
