@@ -1,59 +1,15 @@
 {
   "enderecos": [
     {
-      "id": "8401",
-      "cep": "26420380",
-      "logradouro": "Rua Apucarana",
-      "bairro": "Parque Mucaja",
-      "localidade": "Japeri",
-      "estado": "Rio de Janeiro",
-      "pais": "Brasil",
-      "dataPesquisa": "2025-11-15",
-      "horaPesquisa": "15:14:25"
-    },
-    {
-      "id": "56d2",
-      "cep": "26282011",
-      "logradouro": "Rua Professor Heleno Cláudio Fragoso",
-      "bairro": "Jardim Iguaçu",
-      "localidade": "Nova Iguaçu",
-      "estado": "Rio de Janeiro",
-      "pais": "Brasil",
-      "dataPesquisa": "2025-11-16",
-      "horaPesquisa": "14:19:49"
-    },
-    {
-      "id": "fce6",
+      "id": "7237",
       "cep": "26420360",
-      "logradouro": "Estrada dos Alhos, QD n6",
+      "logradouro": "Estrada dos Alhos",
       "bairro": "Cidade Jardim Marajoara",
       "localidade": "Japeri",
       "estado": "Rio de Janeiro",
       "pais": "Brasil",
       "dataPesquisa": "2025-11-17",
-      "horaPesquisa": "22:27:23"
-    },
-    {
-      "id": "0e6c",
-      "cep": "26420320",
-      "logradouro": "Rua Caruso",
-      "bairro": "Engenheiro Pedreira",
-      "localidade": "Japeri",
-      "estado": "Rio de Janeiro",
-      "pais": "Brasil",
-      "dataPesquisa": "2025-11-17",
-      "horaPesquisa": "23:28:26"
-    },
-    {
-      "id": "6d98",
-      "cep": "28623100",
-      "logradouro": "Rua Bernardo Pacheco",
-      "bairro": "Bela Vista",
-      "localidade": "Nova Friburgo",
-      "estado": "Rio de Janeiro",
-      "pais": "Brasil",
-      "dataPesquisa": "2025-11-17",
-      "horaPesquisa": "23:29:08"
+      "horaPesquisa": "10:25:01"
     }
   ]
 }

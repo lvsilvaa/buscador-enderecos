@@ -49,6 +49,8 @@ showSnackbar(msg: string) {
 
   mensagemErroCep = '';
 
+  //Implementação do Botão Buscar do formulario
+
 buscarCep() {
   const cep = this.form.get('cep')?.value;
 
@@ -89,7 +91,7 @@ buscarCep() {
   });
 }
 
-
+// Implementação do Botão Salvar no formulario 
 salvar() {
 
   if (this.form.invalid) {
@@ -107,10 +109,10 @@ salvar() {
       return;
     }
 
-    // Se não existir → salva
+    // implementando data e Hora
     const agora = new Date();
-    const data = agora.toISOString().substring(0, 10);   // yyyy-mm-dd
-    const hora = agora.toTimeString().substring(0, 8);   // HH:mm:ss
+    const data = agora.toISOString().substring(0, 10);   
+    const hora = agora.toTimeString().substring(0, 8);   
 
     // monta objeto final para salvar
     const endereco: Enderecos = {
@@ -124,12 +126,14 @@ salvar() {
       next: () => {
         alert("Endereço salvo com sucesso!");
         this.form.reset();
+        this.mostrarCampos= false;
       },
       error: () => {
         this.showSnackbar("Erro ao salvar o endereço.");
       }
     });
   });
+  
 }
 
 }
