@@ -1,158 +1,106 @@
-Projeto Endereços App — Angular + Tailwind + API Local
+# 📍 Buscador de Endereços
 
+Um projeto de aplicação web para buscar endereços a partir de dados JSON, com frontend e backend separados:
 
-Aplicação desenvolvida em Angular para consulta e cadastro de endereços utilizando API externa (ViaCEP) e API local com JSON Server.
-O projeto inclui validação, preenchimento automático dos campos e persistência dos dados.
+- **Frontend** hospedado no Vercel  
+- **Backend** (JSON Server) hospedado no Render  
 
+---
 
-Tecnologias Utilizadas
+## 🔗 Links de Deploy
 
-- Angular
+- Frontend (Vercel): [buscador-enderecos.vercel.app](https://buscador-enderecos.vercel.app/)  
+- Backend (Render): [buscador-enderecos.onrender.com/enderecos](https://buscador-enderecos.onrender.com/enderecos)
 
-- TypeScript
+---
 
-- TailwindCSS
+## 💡 Sobre o Projeto
 
-- JSON Server (API local)
+O projeto “Buscador de Endereços” é uma aplicação web que permite ao usuário inserir dados de endereços e visualizar informações em uma interface limpa. A API fake é servida por um JSON Server, ideal para protótipos ou como backend leve para frontends de demonstração.
 
-- RxJS
+Objetivos do projeto:
+- Criar uma API simulada para dados de endereço (com JSON Server)  
+- Construir um frontend para consumir essa API  
+- Exibir boa arquitetura de pastas, comunicação frontend ↔ backend, e deploy em ambientes reais  
 
-- ViaCEP API
+---
 
+## 🧰 Tecnologias Utilizadas
 
-Estrutura de Pastas do Projeto
+| Parte | Tecnologias |
+|---|---|
+| **Frontend** | Angular / React / JavaScript (dependendo do seu stack) — ajuste conforme seu projeto |
+| **Backend** | JSON Server (Node.js) |
+| **Deploy** | Vercel (Frontend) e Render (Backend) |
 
-enderecos-app/
+---
+
+## 🚀 Como Rodar Localmente
+
+Siga os passos abaixo para rodar o projeto em sua máquina localmente:
+
+### Pré-requisitos
+
+- Node.js instalado  
+- npm (ou yarn)  
+
+### Passos
+
+Estrutura do Projeto:
+
+buscador-enderecos/
 │
-├── src/
-│   └── app/
-│       ├── home/
-│       │   ├── home.ts
-│       │   ├── home.html
-│       │   ├── home.scss
-│       │   └── end.ts        # Classe de endereços
-│       │
-│       └── service/
-│           ├── cep-api.ts    # API externa ViaCEP
-│           └── enderecos.ts  # Service da API local (JSON Server)
+├── backend/                # API JSON Server
+│   ├── db.json             # dados da API (endereços)
+│   ├── package.json        # dependências do backend
+│   └── …                   
 │
-├── api/
-│   └── db.json               # Banco de dados local
-│
+└── frontend/               # Código do frontend
+    ├── src/                # components, páginas, serviços
+    ├── public/             # arquivos estáticos
+    ├── package.json        # dependências do frontend
+    └── …                   
 
+💬 Como Usar
 
-Comandos utilizados no PowerShell
+Ao abrir a aplicação frontend, você verá um formulário ou interface para inserção de dados ou busca de endereços.
 
-1. Criar o projeto Angular
-ng new enderecos-app
+Dependendo da implementação do frontend, você pode:
 
-2. Instalar tailwindcss
-npm install --save tailwindcss@3.4.17
+Adicionar novos endereços (via formulário)
 
-3. Inicializar o tailwindcss
-npm tailwindcss init
-(Após instalar, Tailwind foi configurado dentro do projeto Angular, tailwind.config.js e styles.scss)
- 
-4. Instalar o server
-npm install --save-dev server
-(Após foi criada uma pasta com o nome de Api na raiz e o arquivo JSON (db.json) e foi configurado no package.json)
+Listar endereços cadastrados
 
-5. Rodar o servidor
-npm run server
-Endereço da API local = ("http://localhost:3000/enderecos")
+Editar ou deletar (se for parte do seu projeto)
 
-6. Rodar a aplicação
-ng serve
+Esses dados são persistidos (em tempo de execução) no JSON Server. Se você reiniciar o servidor JSON, os dados voltam ao estado inicial definido no db.json.
 
-7. URL da aplicação Angular
-http://localhost:4200/
+✅ Deploy
 
+O backend está em execução no Render.
 
-APIs Utilizadas
+O frontend está publicado no Vercel.
 
-✔️ ViaCEP (consulta de CEP)
-Arquivo: src/app/service/cep-api.ts
-https://viacep.com.br/ws/{CEP}/json/
+Isso simula um ambiente de produção leve para demonstração e portfólio.
 
+🔧 Possíveis Melhorias Futuras
 
-✔️ API local com JSON Server
-Arquivo: src/app/service/enderecos.ts
-http://localhost:3000/enderecos
+Persistência real, usando um banco de dados (PostgreSQL, MongoDB etc.)
 
+Autenticação de usuário
 
-Funcionalidades do Sistema
+Validação de formulários para inputs de endereço
 
+Testes automatizados (unitários / de integração)
 
-⦁	Consulta automática do endereço via ViaCEP
+Deploy com CI/CD (GitHub Actions)
 
-⦁	Exibição dos campos somente após a busca
+Interface mais avançada (mapas, geolocalização, autocomplete de endereço)
 
-⦁	Validação de CEP inexistente
+👨‍💻 Sobre o Autor
 
-⦁	adastro dos endereços no JSON Server
+Nome: Leonardo Silva
 
-⦁	Impede cadastro duplicado (CEP já salvo)
-
-⦁	Salva data e hora da consulta
-
-
-
-Como Rodar o Projeto
-
-1.	Instale as dependências - npm install
-
-2.	Inicie o servidor Json - npm run server
-
-3.	Inicie a aplicação Angular - ng serve
-
-4.	acesse o navegador - http://localhost:4200/
-
-
-
-Fluxo da Aplicação
-
-1.	O usuário digita o CEP
-
-2. O Angular valida o campo
-
-3. Ao clicar em Buscar, a API ViaCEP é consultada
-
-4. Os campos de endereço são preenchidos automaticamente
-
-5. Os campos aparecem dinamicamente na tela
-
-6. Ao clicar em Enviar, o sistema:
-
-7. Valida todos os campos
-
-8. Verifica se o CEP já existe no db.json
-
-9. Salva o novo registro com data e hora
-
-10. O usuário recebe feedback de sucesso ou erro
-
-
-
-Observações finais
-
-Esse projeto demonstra:
-
-⦁	Boas práticas com Angular (Reactive Forms, Services, Subscriptions)
-
-⦁	Integração com API externa
-
-⦁	Consumo de API local com persistência
-
-⦁	Tratamento de erros e validações
-
-⦁	Organização limpa e separação por módulos/serviços
-
-
-Versionamento GIT
-
-1.	git init
-
-2.	git add .
-
-3.	git commit -m "Atualização Final"
-
+GitHub: https://github.com/lvsilvaa
+Portifolio: https://lvsilvaa.github.io/Portfolio-LeonardoSilva/
+linkedin: https://www.linkedin.com/in/leonardosilva-826083231/
