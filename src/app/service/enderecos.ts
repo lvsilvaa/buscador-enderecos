@@ -8,7 +8,7 @@ import { Enderecos } from '../home/end';
 })
 export class EnderecoService {
 
-  private apiURL = "http://localhost:3000/enderecos" // ou sua API real
+  private apiURL = "https://buscador-enderecos.onrender.com/" // ou sua API real
 
   constructor(private http: HttpClient) { }
 

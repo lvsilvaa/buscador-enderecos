@@ -1,15 +1,5 @@
 {
   "enderecos": [
-    {
-      "id": "7237",
-      "cep": "26420360",
-      "logradouro": "Estrada dos Alhos",
-      "bairro": "Cidade Jardim Marajoara",
-      "localidade": "Japeri",
-      "estado": "Rio de Janeiro",
-      "pais": "Brasil",
-      "dataPesquisa": "2025-11-17",
-      "horaPesquisa": "10:25:01"
-    }
+    
   ]
 }
